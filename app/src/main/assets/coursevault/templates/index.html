@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B132B">
+<title>CourseVault</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body data-page="home">
+<header class="top glass">
+  <div class="brand">
+    <img src="{{ url_for('static', filename='icons/logo.png') }}" alt="">
+    <div><h1>CourseVault</h1><span id="count" class="muted">&nbsp;</span></div>
+    <button id="acct" class="avatar" aria-label="Account" hidden></button>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search modules and files" autocomplete="off" aria-label="Search modules and files">
+  </label>
+</header>
+<main>
+  <section id="greet" class="greet" aria-live="polite"></section>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <section id="hits"></section>
+</main>
+<button id="addModule" class="fab">+ Add Module</button>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B132B">
+<title>Module · CourseVault</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body data-page="module" data-id="{{ mid }}">
+<header class="hero" id="hero">
+  <a id="back" class="round glass" href="/" aria-label="Back to all modules"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg></a>
+  <label class="change glass btn" tabindex="0">Change Cover<input id="coverInput" type="file" accept="image/*" hidden></label>
+  <button id="menu" class="round glass" aria-label="Module options"><svg viewBox="0 0 24 24" width="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+  <span class="shade"></span>
+  <div class="titles"><span id="code" class="chip"></span><h1 id="name">Loading…</h1></div>
+</header>
+<nav id="tabs" class="tabs glass" aria-label="Folders"></nav>
+<main>
+  <label class="drop" id="drop">
+    <input id="picker" type="file" multiple hidden>
+    <strong id="dropTitle">Upload files</strong>
+    <span>Tap to choose files, or drop them here</span>
+  </label>
+  <div id="progress" class="bar" hidden><i></i></div>
+  <ul id="files" class="files"></ul>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

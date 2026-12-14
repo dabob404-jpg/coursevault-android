@@ -1,0 +1,28 @@
+plugins { id 'com.android.application'; id 'com.chaquo.python' }
+
+android {
+    namespace 'com.tshepisokaise.coursevault'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.tshepisokaise.coursevault"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
+        python { version "3.12"; pip { install "Flask>=3.0,<4"; install "waitress>=3.0" } }
+    }
+    signingConfigs {
+        if (file("coursevault.jks").exists()) {
+            shared { storeFile file("coursevault.jks"); storePassword "coursevault"; keyAlias "coursevault"; keyPassword "coursevault" }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (file("coursevault.jks").exists()) signingConfig signingConfigs.shared
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.core:core:1.13.1' }

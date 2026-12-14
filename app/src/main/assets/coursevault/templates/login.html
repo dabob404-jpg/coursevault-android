@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B132B">
+<title>Sign in · CourseVault</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<main class="auth">
+  <div class="authcard">
+    <div class="brand"><img src="{{ url_for('static', filename='icons/logo.png') }}" alt=""><h1>CourseVault</h1></div>
+    <div class="seg" id="seg" role="tablist"><button type="button" data-m="login" class="on">Log in</button><button type="button" data-m="signup">Sign up</button></div>
+    <a class="btn gbtn" id="gbtn" href="/auth/google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.5l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</a>
+    <div class="or" id="or">or use your email</div>
+    <form id="af">
+      <label id="nameRow" hidden>Name<input name="name" autocomplete="name" maxlength="60"></label>
+      <label id="emailRow">Email<input name="email" type="email" autocomplete="email" required></label>
+      <label id="passRow">Password<input name="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <p id="msg" class="msg" role="alert"></p>
+      <button id="go" class="btn primary">Log in</button>
+      <button type="button" class="link" id="forgot">Forgot password?</button>
+      <button type="button" class="link" id="back" hidden>Back to log in</button>
+    </form>
+  </div>
+  <p class="credit">Created By Tshepiso Kaise</p>
+</main>
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>
